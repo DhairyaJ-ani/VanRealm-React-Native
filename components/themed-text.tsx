@@ -1,60 +1,20 @@
-import { StyleSheet, Text, type TextProps } from 'react-native';
+import { Text, TextProps, TextStyle } from 'react-native';
+import { theme } from '../constants/theme';
 
-import { useThemeColor } from '@/hooks/use-theme-color';
+export function ThemedText(props: TextProps & { type?: 'default' | 'defaultSemiBold' | 'title' | 'subtitle' }) {
+  let color = theme.colors.text;
+  let fontSize = theme.typography.size.md;
+  let fontWeight: TextStyle['fontWeight'] = theme.typography.weight.regular;
+  
+  if (props.type === 'defaultSemiBold') {
+    fontWeight = theme.typography.weight.semibold;
+  } else if (props.type === 'title') {
+    fontSize = theme.typography.size.xxl;
+    fontWeight = theme.typography.weight.bold;
+  } else if (props.type === 'subtitle') {
+    fontSize = theme.typography.size.sm;
+    color = theme.colors.textSecondary;
+  }
 
-export type ThemedTextProps = TextProps & {
-  lightColor?: string;
-  darkColor?: string;
-  type?: 'default' | 'title' | 'defaultSemiBold' | 'subtitle' | 'link';
-};
-
-export function ThemedText({
-  style,
-  lightColor,
-  darkColor,
-  type = 'default',
-  ...rest
-}: ThemedTextProps) {
-  const color = useThemeColor({ light: lightColor, dark: darkColor }, 'text');
-
-  return (
-    <Text
-      style={[
-        { color },
-        type === 'default' ? styles.default : undefined,
-        type === 'title' ? styles.title : undefined,
-        type === 'defaultSemiBold' ? styles.defaultSemiBold : undefined,
-        type === 'subtitle' ? styles.subtitle : undefined,
-        type === 'link' ? styles.link : undefined,
-        style,
-      ]}
-      {...rest}
-    />
-  );
+  return <Text {...props} style={[{ color, fontSize, fontWeight }, props.style]} />;
 }
-
-const styles = StyleSheet.create({
-  default: {
-    fontSize: 16,
-    lineHeight: 24,
-  },
-  defaultSemiBold: {
-    fontSize: 16,
-    lineHeight: 24,
-    fontWeight: '600',
-  },
-  title: {
-    fontSize: 32,
-    fontWeight: 'bold',
-    lineHeight: 32,
-  },
-  subtitle: {
-    fontSize: 20,
-    fontWeight: 'bold',
-  },
-  link: {
-    lineHeight: 30,
-    fontSize: 16,
-    color: '#0a7ea4',
-  },
-});
