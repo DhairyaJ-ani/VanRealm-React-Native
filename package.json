@@ -52,6 +52,7 @@
     "three-stdlib": "^2.36.1"
   },
   "devDependencies": {
+    "@react-native-community/cli": "^20.1.2",
     "@types/base-64": "^1.0.2",
     "@types/react": "~19.1.0",
     "@types/three": "^0.183.1",
