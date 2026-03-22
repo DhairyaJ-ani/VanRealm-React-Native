@@ -3,7 +3,6 @@
 .env
 # dependencies
 node_modules/
-assets/
 # Expo
 .expo/
 dist/
